@@ -1,0 +1,709 @@
+.add-inventory-container {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+}
+
+.wizard-stepper {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.step-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.8rem;
+  background: var(--bg-tertiary);
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.step-dot.active {
+  background: var(--color-primary);
+  color: white;
+}
+
+.step-dot.done {
+  background: var(--color-success);
+  color: white;
+}
+
+.step-connector {
+  width: 24px;
+  height: 2px;
+  background: var(--border-light);
+  margin: 0 8px;
+}
+
+.wizard-step-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.step-title-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.step-title-row h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.step-icon {
+  color: var(--text-secondary);
+}
+
+.step-title-row p {
+  font-size: 0.9rem;
+}
+
+/* Fruit Grid */
+.fruit-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.fruit-card {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+}
+
+.fruit-card:hover {
+  background: var(--bg-tertiary);
+  border-color: var(--card-glow-color, var(--border-focus));
+}
+
+.fruit-card-glow {
+  display: none;
+}
+
+.fruit-emoji {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+.fruit-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.fruit-code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.fruit-shelf {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.create-custom-card {
+  border: 1px dashed var(--border-light);
+  background: transparent;
+  justify-content: center;
+}
+
+.create-custom-card:hover {
+  border: 1px dashed var(--color-primary);
+  background: var(--bg-tertiary);
+}
+
+.create-custom-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+}
+
+.create-custom-card:hover .create-custom-icon {
+  background: var(--color-primary);
+  color: white;
+}
+
+/* Step 2 Form Split */
+.form-split-layout {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 24px;
+}
+
+.form-inputs-panel, .live-preview-panel {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+input[type="text"], input[type="number"] {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: var(--transition-smooth);
+}
+
+input[type="text"]:focus, input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+.selected-variety-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--pill-color);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.selected-emoji {
+  font-size: 1.2rem;
+}
+
+.star-slider-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.star-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.2rem;
+}
+
+.star-char.filled {
+  color: var(--color-warning);
+}
+
+.star-char.empty {
+  color: var(--bg-tertiary);
+}
+
+.quality-rating-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-left: 8px;
+  font-family: var(--font-mono);
+}
+
+.shelf-date-hint {
+  font-size: 0.8rem;
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+.form-actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.mt-30 {
+  margin-top: 30px;
+}
+
+/* Live Preview Panel */
+.live-preview-panel h3 {
+  font-size: 1rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.blueprint-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.blueprint-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 8px;
+}
+
+.blueprint-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.blueprint-row span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.blueprint-row strong {
+  font-size: 0.85rem;
+  text-align: right;
+  font-weight: 500;
+}
+
+.preview-barcode-placeholder {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.3;
+}
+
+.visual-barcode-lines {
+  display: flex;
+  gap: 2px;
+  height: 30px;
+  justify-content: center;
+}
+
+.barcode-bar {
+  background: var(--text-muted);
+  height: 100%;
+}
+
+.preview-barcode-placeholder span {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+}
+
+/* Scanning Modal Transition */
+.scanning-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scanning-modal {
+  width: 400px;
+  padding: 40px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.scanner-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--bg-tertiary);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scanner-feedback {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Passport Card */
+.passport-section {
+  align-items: center;
+}
+
+.text-center {
+  text-align: center;
+  align-items: center;
+}
+
+.passport-wrapper {
+  margin: 30px 0;
+}
+
+.passport-card-glass {
+  width: 440px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--fruit-accent);
+  border-radius: 12px;
+  padding: 24px;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.passport-card-glow {
+  display: none;
+}
+
+.passport-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.passport-badge {
+  background: var(--bg-tertiary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.passport-logo {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.passport-main {
+  display: flex;
+  gap: 20px;
+}
+
+.passport-graphic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.passport-emoji-frame {
+  width: 70px;
+  height: 70px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+}
+
+.passport-badge-sub {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--fruit-accent);
+}
+
+.passport-info-grid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.info-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.info-cell span {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.info-id-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.passport-id-code {
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  font-weight: 600;
+}
+
+.copy-btn {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-light);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.copy-btn:hover {
+  background: var(--border-light);
+  color: var(--text-primary);
+}
+
+.info-sub-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.info-sub-grid strong {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.passport-footer {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: center;
+}
+
+.barcode-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.barcode-beams {
+  display: flex;
+  gap: 2px;
+  height: 40px;
+}
+
+.barcode-beam {
+  background: var(--text-primary);
+  height: 100%;
+}
+
+.barcode-subtitle {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--text-muted);
+}
+
+/* Success Step */
+.success-section {
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.success-icon-box {
+  width: 64px;
+  height: 64px;
+  background: var(--color-success);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.success-check-icon {
+  color: white;
+}
+
+.success-headline {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.success-message {
+  max-width: 400px;
+  margin: 0 auto 30px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+.success-actions-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Success Confetti Animation Elements - Removed */
+.success-particles {
+  display: none;
+}
+
+/* Custom Category Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 440px;
+  max-width: 90vw;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  color: var(--text-primary);
+}
+
+.modal-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.color-selectors-grid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-selector-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.color-selector-dot.selected {
+  border-color: white;
+}
+
+.custom-color-picker {
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.modal-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .form-split-layout {
+    grid-template-columns: 1fr;
+  }
+  .passport-card-glass {
+    width: 100%;
+    max-width: 400px;
+  }
+}
